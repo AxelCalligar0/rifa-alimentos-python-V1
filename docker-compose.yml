@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  rifa-app:
+    build: .
+    container_name: rifa_alimentos_server
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Montar volumen para que la base de datos SQLite persista en el host
+      - ./rifa.db:/app/rifa.db
+    environment:
+      - PORT=8000
